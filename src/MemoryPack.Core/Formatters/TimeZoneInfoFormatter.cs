@@ -7,13 +7,13 @@ namespace MemoryPack.Formatters;
 public sealed class TimeZoneInfoFormatter : MemoryPackFormatter<TimeZoneInfo>
 {
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref TimeZoneInfo? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref TimeZoneInfo? value)
     {
         writer.WriteString(value?.ToSerializedString());
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref TimeZoneInfo? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref TimeZoneInfo? value)
     {
         var source = reader.ReadString();
         if (source == null)

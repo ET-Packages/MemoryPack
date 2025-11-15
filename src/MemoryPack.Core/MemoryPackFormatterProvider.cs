@@ -371,7 +371,7 @@ internal sealed class ErrorMemoryPackFormatter : IMemoryPackFormatter
         this.message = message;
     }
 
-    public void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref object? value)
+    public void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref object? value)
 #if NET7_0_OR_GREATER
         where TBufferWriter : IBufferWriter<byte>
 #else
@@ -381,7 +381,7 @@ internal sealed class ErrorMemoryPackFormatter : IMemoryPackFormatter
         Throw();
     }
 
-    public void Deserialize(ref MemoryPackReader reader, scoped ref object? value)
+    public void Deserialize(ref MemoryPackReader reader, ref object? value)
     {
         Throw();
     }
@@ -423,12 +423,12 @@ internal sealed class ErrorMemoryPackFormatter<T> : MemoryPackFormatter<T>
         this.message = message;
     }
 
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T? value)
     {
         Throw();
     }
 
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref T? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref T? value)
     {
         Throw();
     }

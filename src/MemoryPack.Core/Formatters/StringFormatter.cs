@@ -13,13 +13,13 @@ public sealed class StringFormatter : MemoryPackFormatter<string>
     public static readonly StringFormatter Default = new StringFormatter();
 
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref string? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref string? value)
     {
         writer.WriteString(value);
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref string? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref string? value)
     {
         value = reader.ReadString();
     }
@@ -32,14 +32,14 @@ public sealed class Utf8StringFormatter : MemoryPackFormatter<string>
 
     [Preserve]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref string? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref string? value)
     {
         writer.WriteUtf8(value);
     }
 
     [Preserve]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref string? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref string? value)
     {
         value = reader.ReadString();
     }
@@ -52,14 +52,14 @@ public sealed class Utf16StringFormatter : MemoryPackFormatter<string>
 
     [Preserve]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref string? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref string? value)
     {
         writer.WriteUtf16(value);
     }
 
     [Preserve]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref string? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref string? value)
     {
         value = reader.ReadString();
     }
@@ -72,14 +72,14 @@ public sealed class InternStringFormatter : MemoryPackFormatter<string>
 
     [Preserve]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref string? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref string? value)
     {
         writer.WriteString(value);
     }
 
     [Preserve]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref string? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref string? value)
     {
         var str = reader.ReadString();
         if (str == null)
@@ -132,7 +132,7 @@ public sealed class BrotliStringFormatter : MemoryPackFormatter<string>
 
     [Preserve]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref string? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref string? value)
     {
         if (value == null)
         {
@@ -172,7 +172,7 @@ public sealed class BrotliStringFormatter : MemoryPackFormatter<string>
 
     [Preserve]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref string? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref string? value)
     {
         if (!reader.DangerousTryReadCollectionHeader(out var length))
         {

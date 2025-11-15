@@ -463,7 +463,7 @@ public ref partial struct MemoryPackReader
 #if NET7_0_OR_GREATER
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadPackable<T>(scoped ref T? value)
+    public void ReadPackable<T>(ref T? value)
         where T : IMemoryPackable<T>
     {
         T.Deserialize(ref this, ref value);
@@ -481,7 +481,7 @@ public ref partial struct MemoryPackReader
 #else
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadPackable<T>(scoped ref T? value)
+    public void ReadPackable<T>(ref T? value)
         where T : IMemoryPackable<T>
     {
         ReadValue(ref value);
@@ -498,7 +498,7 @@ public ref partial struct MemoryPackReader
 
     // non packable, get formatter dynamically.
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadValue<T>(scoped ref T? value)
+    public void ReadValue<T>(ref T? value)
     {
         GetFormatter<T>().Deserialize(ref this, ref value);
     }
@@ -526,7 +526,7 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadValueWithFormatter<TFormatter, T>(TFormatter formatter, scoped ref T? value)
+    public void ReadValueWithFormatter<TFormatter, T>(TFormatter formatter, ref T? value)
         where TFormatter : IMemoryPackFormatter<T>
     {
         formatter.Deserialize(ref this, ref value);
@@ -552,7 +552,7 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadArray<T>(scoped ref T?[]? value)
+    public void ReadArray<T>(ref T?[]? value)
     {
         if (!RuntimeHelpers.IsReferenceOrContainsReferences<T>())
         {
@@ -586,7 +586,7 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadSpan<T>(scoped ref Span<T?> value)
+    public void ReadSpan<T>(ref Span<T?> value)
     {
         if (!RuntimeHelpers.IsReferenceOrContainsReferences<T>())
         {
@@ -628,7 +628,7 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadPackableArray<T>(scoped ref T?[]? value)
+    public void ReadPackableArray<T>(ref T?[]? value)
         where T : IMemoryPackable<T>
     {
 #if !NET7_0_OR_GREATER
@@ -667,7 +667,7 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadPackableSpan<T>(scoped ref Span<T?> value)
+    public void ReadPackableSpan<T>(ref Span<T?> value)
         where T : IMemoryPackable<T>
     {
 #if !NET7_0_OR_GREATER
@@ -716,14 +716,14 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadUnmanagedArray<T>(scoped ref T[]? value)
+    public void ReadUnmanagedArray<T>(ref T[]? value)
         where T : unmanaged
     {
         DangerousReadUnmanagedArray<T>(ref value);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadUnmanagedSpan<T>(scoped ref Span<T> value)
+    public void ReadUnmanagedSpan<T>(ref Span<T> value)
         where T : unmanaged
     {
         DangerousReadUnmanagedSpan<T>(ref value);
@@ -750,7 +750,7 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public unsafe void DangerousReadUnmanagedArray<T>(scoped ref T[]? value)
+    public unsafe void DangerousReadUnmanagedArray<T>(ref T[]? value)
     {
         if (!TryReadCollectionHeader(out var length))
         {
@@ -779,7 +779,7 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public unsafe void DangerousReadUnmanagedSpan<T>(scoped ref Span<T> value)
+    public unsafe void DangerousReadUnmanagedSpan<T>(ref Span<T> value)
     {
         if (!TryReadCollectionHeader(out var length))
         {
@@ -810,7 +810,7 @@ public ref partial struct MemoryPackReader
     #endregion
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadSpanWithoutReadLengthHeader<T>(int length, scoped ref Span<T?> value)
+    public void ReadSpanWithoutReadLengthHeader<T>(int length, ref Span<T?> value)
     {
         if (length == 0)
         {
@@ -848,7 +848,7 @@ public ref partial struct MemoryPackReader
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void ReadPackableSpanWithoutReadLengthHeader<T>(int length, scoped ref Span<T?> value)
+    public void ReadPackableSpanWithoutReadLengthHeader<T>(int length, ref Span<T?> value)
         where T : IMemoryPackable<T>
     {
 #if !NET7_0_OR_GREATER

@@ -36,7 +36,7 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref FrozenDictionary<TKey, TValue?>? value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref FrozenDictionary<TKey, TValue?>? value)
         {
             if (value == null)
             {
@@ -60,7 +60,7 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref FrozenDictionary<TKey, TValue?>? value)
+        public override void Deserialize(ref MemoryPackReader reader, ref FrozenDictionary<TKey, TValue?>? value)
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -95,7 +95,7 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref FrozenSet<T?>? value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref FrozenSet<T?>? value)
         {
             if (value == null)
             {
@@ -113,7 +113,7 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref FrozenSet<T?>? value)
+        public override void Deserialize(ref MemoryPackReader reader, ref FrozenSet<T?>? value)
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {

@@ -14,14 +14,14 @@ public sealed class UnmanagedFormatter<T> : MemoryPackFormatter<T>
 where T : unmanaged
 {
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T value)
     {
         SafeUnsafe.WriteUnaligned(ref writer.GetSpanReference(Unsafe.SizeOf<T>()), value);
         writer.Advance(Unsafe.SizeOf<T>());
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref T value)
+    public override void Deserialize(ref MemoryPackReader reader, ref T value)
     {
         value = SafeUnsafe.ReadUnaligned<T>(ref reader.GetSpanReference(Unsafe.SizeOf<T>()));
         reader.Advance(Unsafe.SizeOf<T>());
@@ -32,14 +32,14 @@ where T : unmanaged
 public sealed class DangerousUnmanagedFormatter<T> : MemoryPackFormatter<T>
 {
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T? value)
     {
         SafeUnsafe.WriteUnaligned(ref writer.GetSpanReference(Unsafe.SizeOf<T>()), value);
         writer.Advance(Unsafe.SizeOf<T>());
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref T? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref T? value)
     {
         value = SafeUnsafe.ReadUnaligned<T>(ref reader.GetSpanReference(Unsafe.SizeOf<T>()));
         reader.Advance(Unsafe.SizeOf<T>());

@@ -43,7 +43,7 @@ public sealed class BrotliFormatter : MemoryPackFormatter<byte[]>
     }
 
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref byte[]? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref byte[]? value)
     {
         if (value == null)
         {
@@ -85,7 +85,7 @@ public sealed class BrotliFormatter : MemoryPackFormatter<byte[]>
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref byte[]? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref byte[]? value)
     {
         var uncompressedLength = reader.ReadUnmanaged<int>();
 
@@ -158,7 +158,7 @@ public sealed class BrotliFormatter<T> : MemoryPackFormatter<T>
     }
 
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T? value)
     {
         var compressor = new BrotliCompressor(compressionLevel, window);
         try
@@ -177,7 +177,7 @@ public sealed class BrotliFormatter<T> : MemoryPackFormatter<T>
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref T? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref T? value)
     {
         using var decompressor = new BrotliDecompressor();
 

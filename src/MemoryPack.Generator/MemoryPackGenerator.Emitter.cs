@@ -331,7 +331,7 @@ public partial class TypeMeta
         var fixedSizeInterface = "";
         var fixedSizeMethod = "";
         scopedRef = (context.IsCSharp11OrGreater())
-            ? "scoped ref"
+            ? "ref"
             : "ref";
         if (!context.IsNet7OrGreater)
         {
@@ -985,7 +985,7 @@ partial {{classOrStructOrRecord}} {{TypeName}}
             ? $"global::MemoryPack.MemoryPackFormatterProvider.Register<{TypeName}>();"
             : "RegisterFormatter();";
         var scopedRef = context.IsCSharp11OrGreater()
-            ? "scoped ref"
+            ? "ref"
             : "ref";
         string serializeMethodSignarture = context.IsForUnity
             ? "Serialize(ref MemoryPackWriter"
@@ -1046,7 +1046,7 @@ partial {{classOrInterfaceOrRecord}} {{TypeName}} : IMemoryPackFormatterRegister
     public void EmitUnionFormatterTemplate(StringBuilder writer, IGeneratorContext context, INamedTypeSymbol formatterSymbol)
     {
         var scopedRef = context.IsCSharp11OrGreater()
-            ? "scoped ref"
+            ? "ref"
             : "ref";
         string serializeMethodSignarture = context.IsForUnity
             ? "Serialize(ref MemoryPackWriter"

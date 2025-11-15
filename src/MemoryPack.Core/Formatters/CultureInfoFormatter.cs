@@ -9,13 +9,13 @@ public sealed class CultureInfoFormatter : MemoryPackFormatter<CultureInfo>
     // treat as a string(Name).
 
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref CultureInfo? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref CultureInfo? value)
     {
         writer.WriteString(value?.Name);
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref CultureInfo? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref CultureInfo? value)
     {
         var str = reader.ReadString();
         if (str == null)

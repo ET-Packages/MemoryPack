@@ -14,7 +14,7 @@ public sealed class BitPackFormatter : MemoryPackFormatter<bool[]>
     public static readonly BitPackFormatter Default = new BitPackFormatter();
 
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref bool[]? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref bool[]? value)
     {
         if (value == null)
         {
@@ -101,7 +101,7 @@ public sealed class BitPackFormatter : MemoryPackFormatter<bool[]>
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref bool[]? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref bool[]? value)
     {
         if (!reader.DangerousTryReadCollectionHeader(out var length))
         {

@@ -9,13 +9,13 @@ public sealed class UriFormatter : MemoryPackFormatter<Uri>
     // treat as a string(OriginalString).
 
     [Preserve]
-    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref Uri? value)
+    public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref Uri? value)
     {
         writer.WriteString(value?.OriginalString);
     }
 
     [Preserve]
-    public override void Deserialize(ref MemoryPackReader reader, scoped ref Uri? value)
+    public override void Deserialize(ref MemoryPackReader reader, ref Uri? value)
     {
         var str = reader.ReadString();
         if (str == null)

@@ -35,13 +35,13 @@ namespace MemoryPack.Formatters
             where T : unmanaged
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T[]? value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T[]? value)
         {
             writer.WriteUnmanagedArray(value);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref T[]? value)
+        public override void Deserialize(ref MemoryPackReader reader, ref T[]? value)
         {
             reader.ReadUnmanagedArray<T>(ref value);
         }
@@ -51,13 +51,13 @@ namespace MemoryPack.Formatters
     public sealed class DangerousUnmanagedArrayFormatter<T> : MemoryPackFormatter<T[]>
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T[]? value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T[]? value)
         {
             writer.DangerousWriteUnmanagedArray(value);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref T[]? value)
+        public override void Deserialize(ref MemoryPackReader reader, ref T[]? value)
         {
             reader.DangerousReadUnmanagedArray<T>(ref value);
         }
@@ -67,13 +67,13 @@ namespace MemoryPack.Formatters
     public sealed class ArrayFormatter<T> : MemoryPackFormatter<T?[]>
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref T?[]? value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref T?[]? value)
         {
             writer.WriteArray(value);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref T?[]? value)
+        public override void Deserialize(ref MemoryPackReader reader, ref T?[]? value)
         {
             reader.ReadArray(ref value);
         }
@@ -83,13 +83,13 @@ namespace MemoryPack.Formatters
     public sealed class ArraySegmentFormatter<T> : MemoryPackFormatter<ArraySegment<T?>>
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ArraySegment<T?> value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ArraySegment<T?> value)
         {
             writer.WriteSpan(value.AsMemory().Span);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ArraySegment<T?> value)
+        public override void Deserialize(ref MemoryPackReader reader, ref ArraySegment<T?> value)
         {
             var array = reader.ReadArray<T>();
             value = (array == null) ? default : (ArraySegment<T?>)array;
@@ -100,13 +100,13 @@ namespace MemoryPack.Formatters
     public sealed class MemoryFormatter<T> : MemoryPackFormatter<Memory<T?>>
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref Memory<T?> value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref Memory<T?> value)
         {
             writer.WriteSpan(value.Span);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref Memory<T?> value)
+        public override void Deserialize(ref MemoryPackReader reader, ref Memory<T?> value)
         {
             value = reader.ReadArray<T>();
         }
@@ -116,13 +116,13 @@ namespace MemoryPack.Formatters
     public sealed class ReadOnlyMemoryFormatter<T> : MemoryPackFormatter<ReadOnlyMemory<T?>>
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ReadOnlyMemory<T?> value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ReadOnlyMemory<T?> value)
         {
             writer.WriteSpan(value.Span);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ReadOnlyMemory<T?> value)
+        public override void Deserialize(ref MemoryPackReader reader, ref ReadOnlyMemory<T?> value)
         {
             value = reader.ReadArray<T>();
         }
@@ -132,7 +132,7 @@ namespace MemoryPack.Formatters
     public sealed class ReadOnlySequenceFormatter<T> : MemoryPackFormatter<ReadOnlySequence<T?>>
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ReadOnlySequence<T?> value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ReadOnlySequence<T?> value)
         {
             if (value.IsSingleSegment)
             {
@@ -148,7 +148,7 @@ namespace MemoryPack.Formatters
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ReadOnlySequence<T?> value)
+        public override void Deserialize(ref MemoryPackReader reader, ref ReadOnlySequence<T?> value)
         {
             var array = reader.ReadArray<T>();
             value = (array == null) ? default : new ReadOnlySequence<T?>(array);
@@ -159,13 +159,13 @@ namespace MemoryPack.Formatters
     public sealed class MemoryPoolFormatter<T> : MemoryPackFormatter<Memory<T?>>
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref Memory<T?> value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref Memory<T?> value)
         {
             writer.WriteSpan(value.Span);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref Memory<T?> value)
+        public override void Deserialize(ref MemoryPackReader reader, ref Memory<T?> value)
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
@@ -190,13 +190,13 @@ namespace MemoryPack.Formatters
     public sealed class ReadOnlyMemoryPoolFormatter<T> : MemoryPackFormatter<ReadOnlyMemory<T?>>
     {
         [Preserve]
-        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, scoped ref ReadOnlyMemory<T?> value)
+        public override void Serialize<TBufferWriter>(ref MemoryPackWriter<TBufferWriter> writer, ref ReadOnlyMemory<T?> value)
         {
             writer.WriteSpan(value.Span);
         }
 
         [Preserve]
-        public override void Deserialize(ref MemoryPackReader reader, scoped ref ReadOnlyMemory<T?> value)
+        public override void Deserialize(ref MemoryPackReader reader, ref ReadOnlyMemory<T?> value)
         {
             if (!reader.TryReadCollectionHeader(out var length))
             {
