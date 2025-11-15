@@ -40,7 +40,7 @@ public class StringTest
         // (int ~utf8-byte-count, int utf16-length, utf8-bytes)
         // change utf16-length
 
-        Unsafe.WriteUnaligned(ref Unsafe.Add(ref head, 4), 9999);
+        SafeUnsafe.WriteUnaligned(ref Unsafe.Add(ref head, 4), 9999);
 
         Assert.Throws<MemoryPackSerializationException>(() => MemoryPackSerializer.Deserialize<string>(bin));
     }

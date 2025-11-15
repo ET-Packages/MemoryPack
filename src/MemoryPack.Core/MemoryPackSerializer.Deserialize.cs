@@ -34,7 +34,7 @@ public static partial class MemoryPackSerializer
             {
                 MemoryPackSerializationException.ThrowInvalidRange(Unsafe.SizeOf<T>(), buffer.Length);
             }
-            value = Unsafe.ReadUnaligned<T>(ref MemoryMarshal.GetReference(buffer));
+            value = SafeUnsafe.ReadUnaligned<T>(ref MemoryMarshal.GetReference(buffer));
             return Unsafe.SizeOf<T>();
         }
 
@@ -87,7 +87,7 @@ public static partial class MemoryPackSerializer
 
             if (sliced.IsSingleSegment)
             {
-                value = Unsafe.ReadUnaligned<T>(ref MemoryMarshal.GetReference(sliced.FirstSpan));
+                value = SafeUnsafe.ReadUnaligned<T>(ref MemoryMarshal.GetReference(sliced.FirstSpan));
                 return sizeOfT;
             }
             else
@@ -107,7 +107,7 @@ public static partial class MemoryPackSerializer
                     }
 
                     sliced.CopyTo(tempSpan);
-                    value = Unsafe.ReadUnaligned<T>(ref MemoryMarshal.GetReference(tempSpan));
+                    value = SafeUnsafe.ReadUnaligned<T>(ref MemoryMarshal.GetReference(tempSpan));
                     return sizeOfT;
                 }
                 finally

@@ -18,7 +18,7 @@ public class SerializeInt
     public byte[] UseSpan()
     {
         Span<byte> buffer = stackalloc byte[sizeof(int)];
-        Unsafe.WriteUnaligned(ref MemoryMarshal.GetReference(buffer), value);
+        SafeUnsafe.WriteUnaligned(ref MemoryMarshal.GetReference(buffer), value);
         return buffer.ToArray();
     }
 
@@ -26,7 +26,7 @@ public class SerializeInt
     public unsafe byte[] NoCopy()
     {
         var array = GC.AllocateUninitializedArray<byte>(sizeof(int));
-        Unsafe.WriteUnaligned(ref MemoryMarshal.GetArrayDataReference(array), value);
+        SafeUnsafe.WriteUnaligned(ref MemoryMarshal.GetArrayDataReference(array), value);
         return array;
     }
 }

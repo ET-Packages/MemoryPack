@@ -24,7 +24,7 @@ public static partial class MemoryPackSerializer
         if (!RuntimeHelpers.IsReferenceOrContainsReferences<T>())
         {
             var array = AllocateUninitializedArray<byte>(Unsafe.SizeOf<T>());
-            Unsafe.WriteUnaligned(ref GetArrayDataReference(array), value);
+            SafeUnsafe.WriteUnaligned(ref GetArrayDataReference(array), value);
             return array;
         }
 #if NET7_0_OR_GREATER
@@ -51,7 +51,7 @@ public static partial class MemoryPackSerializer
             var destArray = AllocateUninitializedArray<byte>(dataSize + 4);
             ref var head = ref MemoryMarshal.GetArrayDataReference(destArray);
 
-            Unsafe.WriteUnaligned(ref head, length);
+            SafeUnsafe.WriteUnaligned(ref head, length);
             Unsafe.CopyBlockUnaligned(ref Unsafe.Add(ref head, 4), ref MemoryMarshal.GetArrayDataReference(srcArray), (uint)dataSize);
 
             return destArray;
@@ -96,7 +96,7 @@ public static partial class MemoryPackSerializer
         if (!RuntimeHelpers.IsReferenceOrContainsReferences<T>())
         {
             var buffer = bufferWriterRef.GetSpan(Unsafe.SizeOf<T>());
-            Unsafe.WriteUnaligned(ref MemoryMarshal.GetReference(buffer), value);
+            SafeUnsafe.WriteUnaligned(ref MemoryMarshal.GetReference(buffer), value);
             bufferWriterRef.Advance(Unsafe.SizeOf<T>());
             return;
         }
@@ -126,7 +126,7 @@ public static partial class MemoryPackSerializer
             var destSpan = bufferWriterRef.GetSpan(dataSize + 4);
             ref var head = ref MemoryMarshal.GetReference(destSpan);
 
-            Unsafe.WriteUnaligned(ref head, length);
+            SafeUnsafe.WriteUnaligned(ref head, length);
             Unsafe.CopyBlockUnaligned(ref Unsafe.Add(ref head, 4), ref MemoryMarshal.GetArrayDataReference(srcArray), (uint)dataSize);
 
             bufferWriterRef.Advance(dataSize + 4);
