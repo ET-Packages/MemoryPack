@@ -23,11 +23,11 @@ public static class GeneratorContextExtensions
 
     public static bool IsCSharp10OrGreater(this IGeneratorContext context)
     {
-        return false; // C# 10 == 1000
+        return (int)context.LanguageVersion >= 1000; // C# 10 == 1000
     }
 
     public static bool IsCSharp11OrGreater(this IGeneratorContext context)
     {
-        return false; // C# 11 == 1100
+        return (int)context.LanguageVersion >= 1100; // C# 11 == 1100
     }
 }
